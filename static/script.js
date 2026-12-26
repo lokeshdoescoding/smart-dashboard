@@ -230,7 +230,7 @@ fetch("/api/data")
         document.getElementById("deaths").textContent = numberFormat.format(data.deaths);
         document.getElementById("response").textContent = numberFormat.format(data.average_response);
 
-        renderBar("cityChart", data.cities, { vertical: true });
+        renderBar("cityChart", data.cities, { horizontal: true });
         renderLine("monthlyChart", data.monthly);
         renderDoughnut("severityChart", data.severity);
         renderBar("weekdayChart", data.weekdays);
