@@ -391,7 +391,7 @@ body {
 body {
     min-height: 100vh;
     border: 0;
-    background: linear-gradient(90deg, #ce8080 0%, #5cb37d 52%, #e21d16 100%);
+    background: linear-gradient(90deg, #4d3ba1 0%, #190f70 52%, #04155e 100%);
     color: var(--text);
     font-family: "DM Sans", "Segoe UI", sans-serif;
 }
