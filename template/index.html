@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }} | City Road Safety</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="dashboard">
+    <aside class="sidebar">
+        <a class="brand" href="/" aria-label="City Road Safety home">
+            <span class="brand-mark" role="img" aria-label="Traffic light">🚦</span>
+            <span><strong>City Road</strong><small>SAFETY INTELLIGENCE</small></span>
+        </a>
+
+        <div class="nav-label">WORKSPACE</div>
+        <nav aria-label="Dashboard pages">
+            <a href="/" class="nav-item {% if active_page == 'overview' %}active{% endif %}">
+                <span aria-hidden="true">01</span> Overview
+            </a>
+            <a href="/traffic" class="nav-item {% if active_page == 'traffic' %}active{% endif %}">
+                <span aria-hidden="true">02</span> Traffic
+            </a>
+            <a href="/conditions" class="nav-item {% if active_page == 'conditions' %}active{% endif %}">
+                <span aria-hidden="true">03</span> Conditions
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span class="status-dot"></span>
+            <span>Dataset connected</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <div class="page-kicker">ROAD SAFETY / {{ active_page|upper }}</div>
+                <h1>{{ page_title }}</h1>
+                <p>{{ page_description }}</p>
+            </div>
+            <div class="dataset-badge">
+                <span class="status-dot"></span>
+                <span><small>DATASET RECORDS</small><strong id="recordCount">Loading</strong></span>
+            </div>
+        </header>
+
+        <section class="stats-grid" aria-label="Accident summary">
+            <article class="card">
+                <div class="metric-label"><span class="metric-mark">A</span>Total accidents</div>
+                <p id="total">--</p>
+                <small>Reported incidents</small>
+            </article>
+            <article class="card">
+                <div class="metric-label"><span class="metric-mark">I</span>People injured</div>
+                <p id="injuries">--</p>
+                <small>Across all reports</small>
+            </article>
+            <article class="card">
+                <div class="metric-label"><span class="metric-mark">F</span>Fatalities</div>
+                <p id="deaths">--</p>
+                <small>Reported fatalities</small>
+            </article>
+            <article class="card">
+                <div class="metric-label"><span class="metric-mark">R</span>Ambulance response</div>
+                <p><span id="response">--</span><em> min</em></p>
+                <small>Average response time</small>
+            </article>
+        </section>
+
+        {% if active_page == 'overview' %}
+        <section class="analysis-section">
+            <div class="section-heading"><div><h2>City overview</h2><p>Where and when accidents are reported, and how severe they are.</p></div></div>
+            <div class="charts">
+                <article class="chart-box">
+                    <div class="chart-heading"><div><h3>Accidents by city</h3><p>Top cities by report count</p></div><span>LOCATION</span></div>
+                    <div class="chart-container"><canvas id="cityChart" aria-label="Accidents by city"></canvas></div>
+                </article>
+                <article class="chart-box">
+                    <div class="chart-heading"><div><h3>Monthly accident trend</h3><p>Reported incidents by month</p></div><span>TREND</span></div>
+                    <div class="chart-container"><canvas id="monthlyChart" aria-label="Monthly accident trend"></canvas></div>
+                </article>
+                <article class="chart-box">
+                    <div class="chart-heading"><div><h3>Severity mix</h3><p>Share of reports by outcome level</p></div><span>OUTCOME</span></div>
+                    <div class="chart-container"><canvas id="severityChart" aria-label="Accident severity mix"></canvas></div>
+                </article>
+                <article class="chart-box">
+                    <div class="chart-heading"><div><h3>Accidents by weekday</h3><p>Weekly distribution of reports</p></div><span>WHEN</span></div>
+                    <div class="chart-container"><canvas id="weekdayChart" aria-label="Accidents by weekday"></canvas></div>
+                </article>
+                <article class="chart-box">
+                    <div class="chart-heading"><div><h3>Fatalities by severity</h3><p>Total fatalities within each severity group</p></div><span>OUTCOME</span></div>
+                    <div class="chart-container"><canvas id="fatalitiesChart" aria-label="Fatalities by accident severity"></canvas></div>
+                </article>
+                <article class="chart-box">
+                    <div class="chart-heading"><div><h3>Injuries by city</h3><p>Top cities by reported injuries</p></div><span>IMPACT</span></div>
+                    <div class="chart-container"><canvas id="injuriesCityChart" aria-label="Injuries by city"></canvas></div>
+                </article>
+            </div>
+        </section>
+        {% elif active_page == 'traffic' %}
+        <section class="analysis-section">
+            <div class="section-heading"><div><h2>Traffic patterns</h2><p>Compare traffic conditions, vehicle types, and road settings.</p></div></div>
+            <div class="charts">
+                <article class="chart-box">
+                    <div class="chart-heading"><div><h3>Traffic density by peak hour</h3><p>Accident counts split by peak-hour status</p></div><span>RELATIONSHIP</span></div>
+                    <div class="chart-container"><canvas id="densityPeakChart" aria-label="Traffic density by peak hour"></canvas></div>
+                </article>
+                <article class="chart-box">
+                    <div class="chart-heading"><div><h3>Vehicle involvement</h3><p>Most frequently reported vehicle types</p></div><span>VEHICLES</span></div>
+                    <div class="chart-container"><canvas id="vehicleChart" aria-label="Accidents by vehicle type"></canvas></div>
+                </article>
+                <article class="chart-box">
+                    <div class="chart-heading"><div><h3>Accidents near junctions</h3><p>Reports at and away from junctions</p></div><span>LOCATION</span></div>
+                    <div class="chart-container"><canvas id="nearJunctionChart" aria-label="Accidents near junctions"></canvas></div>
+                </article>
+                <article class="chart-box">
+                    <div class="chart-heading"><div><h3>Accidents by road type</h3><p>Road environments with the most reports</p></div><span>ROAD NETWORK</span></div>
+                    <div class="chart-container"><canvas id="roadTypeChart" aria-label="Accidents by road type"></canvas></div>
+                </article>
+                <article class="chart-box">
+                    <div class="chart-heading"><div><h3>Vehicle type by severity</h3><p>Severity mix across vehicle groups</p></div><span>RELATIONSHIP</span></div>
+                    <div class="chart-container"><canvas id="vehicleSeverityChart" aria-label="Vehicle type by accident severity"></canvas></div>
+                </article>
+                <article class="chart-box">
+                    <div class="chart-heading"><div><h3>Accidents by speed limit</h3><p>Report count across posted limits</p></div><span>ROAD NETWORK</span></div>
+                    <div class="chart-container"><canvas id="speedLimitChart" aria-label="Accidents by speed limit"></canvas></div>
+                </article>
+            </div>
+        </section>
+        {% else %}
+        <section class="analysis-section">
+            <div class="section-heading"><div><h2>Environmental conditions</h2><p>Explore accident causes and how lighting relates to severity.</p></div></div>
+            <div class="charts">
+                <article class="chart-box">
+                    <div class="chart-heading"><div><h3>Reported accident causes</h3><p>Most common recorded contributing factors</p></div><span>CAUSE</span></div>
+                    <div class="chart-container"><canvas id="causeChart" aria-label="Accidents by reported cause"></canvas></div>
+                </article>
+                <article class="chart-box">
+                    <div class="chart-heading"><div><h3>Lighting condition by severity</h3><p>Severity breakdown across lighting conditions</p></div><span>RELATIONSHIP</span></div>
+                    <div class="chart-container"><canvas id="lightingSeverityChart" aria-label="Lighting condition by accident severity"></canvas></div>
+                </article>
+                <article class="chart-box">
+                    <div class="chart-heading"><div><h3>Weather conditions</h3><p>Accident reports by recorded weather</p></div><span>WEATHER</span></div>
+                    <div class="chart-container"><canvas id="weatherChart" aria-label="Accidents by weather condition"></canvas></div>
+                </article>
+                <article class="chart-box">
+                    <div class="chart-heading"><div><h3>Road conditions</h3><p>Reports across recorded road surfaces</p></div><span>ROAD</span></div>
+                    <div class="chart-container"><canvas id="roadConditionChart" aria-label="Accidents by road condition"></canvas></div>
+                </article>
+                <article class="chart-box">
+                    <div class="chart-heading"><div><h3>Weather by severity</h3><p>Severity mix across weather groups</p></div><span>RELATIONSHIP</span></div>
+                    <div class="chart-container"><canvas id="weatherSeverityChart" aria-label="Weather by accident severity"></canvas></div>
+                </article>
+                <article class="chart-box">
+                    <div class="chart-heading"><div><h3>Road condition by severity</h3><p>Severity mix across surface conditions</p></div><span>RELATIONSHIP</span></div>
+                    <div class="chart-container"><canvas id="roadConditionSeverityChart" aria-label="Road condition by accident severity"></canvas></div>
+                </article>
+            </div>
+        </section>
+        {% endif %}
+
+        <footer class="footer">
+            <div><span class="status-dot"></span><strong>Road safety intelligence</strong><p>Source: supplied accident records</p></div>
+            <span class="footer-label">CITY ANALYTICS</span>
+        </footer>
+        <p class="load-status" id="loadStatus" role="status" aria-live="polite"></p>
+    </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/static/script.js"></script>
+</body>
+</html>
