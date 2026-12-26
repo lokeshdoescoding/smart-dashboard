@@ -9,7 +9,7 @@
 body {
     font-family: 'Segoe UI', Arial, sans-serif;
      border: 2px solid #090d13;
-    background: #2e3847;
+    background: #adceff;
     color: #e6f4ff;
 }
 
@@ -24,7 +24,7 @@ body {
 .sidebar {
     width: 240px;
     min-height: 100vh;
-    background: #111c30;
+    background: #319728;
     border-right: 1px solid #24364d;
     padding: 25px 15px;
     display: flex;
